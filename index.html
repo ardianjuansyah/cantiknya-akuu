@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffd6e8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== HALAMAN PASSWORD ===== */
+    #passwordPage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .password-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 400px;
+      box-shadow: 0 30px 60px rgba(255, 105, 180, 0.4);
+      animation: slideUp 0.6s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .password-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #ff3f8e;
+      margin-bottom: 15px;
+    }
+
+    .password-card p {
+      color: #d63384;
+      font-size: 16px;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      border: 2px solid #ffb6c1;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: #ff3f8e;
+      box-shadow: 0 0 10px rgba(255, 63, 142, 0.3);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #ff69b4, #ff3f8e);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-unlock:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 63, 142, 0.4);
+    }
+
+    .btn-unlock:active {
+      transform: translateY(-1px);
+    }
+
+    .error-message {
+      color: #d63384;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* ===== HALAMAN UTAMA ===== */
+    #mainPage {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .main-card {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 450px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+      animation: slideUp 0.6s ease;
+    }
+
+    .main-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #ff3f8e;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(255, 63, 142, 0.2);
+    }
+
+    .main-card h2 {
+      font-size: 24px;
+      color: #d63384;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .celebration-emoji {
+      font-size: 50px;
+      animation: bounce 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    .welcome-text {
+      color: #6d214f;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #ff69b4, #ff3f8e);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 20px;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 63, 142, 0.4);
+    }
+
+    /* ===== HALAMAN KARTU UCAPAN ===== */
+    #cardPage {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .wish-card {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 30px;
+      padding: 45px 40px;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+      animation: slideUp 0.6s ease;
+    }
+
+    .wish-card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 50px;
+      color: #ff3f8e;
+      margin-bottom: 10px;
+    }
+
+    .wish-card h2 {
+      font-size: 22px;
+      color: #d63384;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .wish-message {
+      color: #6d214f;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      text-align: justify;
+      min-height: 1em;
+    }
+
+    /* Typing animation */
+    .typing-text {
+      animation: slideDown 1.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .typing-text:nth-of-type(1) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-text:nth-of-type(2) {
+      animation-delay: 1.8s;
+    }
+
+    .typing-text:nth-of-type(3) {
+      animation-delay: 3.4s;
+    }
+
+    .typing-text:nth-of-type(4) {
+      animation-delay: 5s;
+    }
+
+    .typing-text:nth-of-type(5) {
+      animation-delay: 6.6s;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart-decoration {
+      font-size: 32px;
+      animation: beat 1.2s infinite;
+      margin: 20px 0;
+    }
+
+    .footer-message {
+      color: #8e2c57;
+      font-size: 14px;
+      margin-top: 25px;
+      font-weight: 500;
+      font-style: italic;
+      overflow: hidden;
+      white-space: nowrap;
+      animation: scroll-text 8s linear infinite;
+      width: 100%;
+    }
+
+    @keyframes scroll-text {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn-back, .btn-restart {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #ff69b4;
+      background: transparent;
+      color: #ff3f8e;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-back:hover, .btn-restart:hover {
+      background: #ff69b4;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ===== ANIMASI ===== */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* Falling hearts */
+    .love {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: rgba(255, 105, 180, 0.8);
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Scroll bar styling */
+    .wish-card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .wish-card::-webkit-scrollbar-track {
+      background: rgba(255, 192, 203, 0.2);
+      border-radius: 10px;
+    }
+
+    .wish-card::-webkit-scrollbar-thumb {
+      background: #ff69b4;
+      border-radius: 10px;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 500px) {
+      .password-card, .main-card, .wish-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+
+      .password-card h1, .main-card h1 {
+        font-size: 40px;
+      }
+
+      .celebration-emoji {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HALAMAN 1: PASSWORD -->
+  <div id="passwordPage">
+    <div class="password-card">
+      <h1>🔐</h1>
+      <h1>Surprise!</h1>
+      <p>Masukkan password untuk buka surprise cantiknya 💕</p>
+      <input 
+        type="password" 
+        id="passwordInput" 
+        class="password-input" 
+        placeholder="••••••••"
+        onkeypress="handleKeyPress(event)"
+      >
+      <button class="btn-unlock" onclick="checkPassword()">Buka Surprise</button>
+      <div class="error-message" id="errorMsg">Password salah! Coba lagi 😅</div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: UTAMA -->
+  <div id="mainPage">
+    <div class="main-card">
+      <div class="celebration-emoji">🎂</div>
+      <h1>Happy Birthday</h1>
+      <h2>Cantiknya 💖</h2>
+      <div class="welcome-text">
+        <p>Hai sayangg! 💕</p>
+        <p style="margin-top: 15px;">Aku punya surprise spesial buat hari istimewa kamu nih...</p>
+      </div>
+      <button class="btn-next" onclick="goToCard()">Buka Kartu Ucapan 💌</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: KARTU UCAPAN -->
+  <div id="cardPage">
+    <div class="wish-card">
+      <h1>Happy Birthday</h1>
+      <h2>Cantiknya aku 💖</h2>
+
+      <div class="heart-decoration">💕</div>
+
+      <div class="wish-message typing-text">
+        Sayang selamat ulang tahun ya... 💖 Aku cuma mau bilang aku beneran seneng bangetttt bisa sama kamu sampe sekarang, ga nyangka banget ya hehe makasih ya sayangku kamu selalu ada buat aku, aku seneng banget rasanya.
+      </div>
+
+      <div class="wish-message typing-text">
+        Pas kamu ngambek pun aku bakal selalu senyum buat Kamu. Maap sayangku yaa yang kadang aku masih nyebelin buat kamuu, kadang masih buat kamu nangis gara2 kelakuanku tapi dari semua itu aku sayanggg banget sama kamuu. 🥺
+      </div>
+
+      <div class="heart-decoration">❤️</div>
+
+      <div class="wish-message typing-text">
+        Di umur kamu yang baru ini aku cuma pengen kamu bahagia sayangg, semoga apa yang kamuu inginin terwujud ya sayangg aamiiin, semua mimpimu pelan2 jadi kenyataan, sehat terus cantikuuu semangat terus gaboleh nyerah yaa. 💪
+      </div>
+
+      <div class="wish-message typing-text">
+        Solat nya jangan di tinggalin ya, kamu jangan lupa jaga diri kamu ya sayangg, jangan terlalu overthinking, kalo kamu sedih, capek cerita sama aku ya sayangg aku salalu ada buat kamuu! 💌
+      </div>
+
+      <div class="wish-message typing-text">
+        Sekali lagi selamat ulang tahun cantikuu semoga hal2 baik selalu datang buat kamuu, di lancarin rejekinya, dimudahin urursanya, semoga aku bisa jadi orang yang bikin kamu senyum terus setiap hari sayangkuu. Maap ya sayangg cuma kek gituu ga pinter long teks soalnya😭😭 Aku sayanggg kamu so much! 💗
+      </div>
+
+      <div class="heart-decoration">💖</div>
+
+      <div class="footer-message">
+        Dari aku yang selalu sayang kamu selamanya... 💕
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-back" onclick="goToMain()">Kembali</button>
+        <button class="btn-restart" onclick="restart()">Mulai Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Falling hearts animation -->
+  <script>
+    // Password: "1234" - ubah sesuai keinginan
+    const correctPassword = "sayang";
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        checkPassword();
+      }
+    }
+
+    function checkPassword() {
+      const inputValue = document.getElementById('passwordInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (inputValue === correctPassword) {
+        errorMsg.style.display = 'none';
+        goToMain();
+      } else {
+        errorMsg.style.display = 'block';
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+      }
+    }
+
+    function goToMain() {
+      document.getElementById('passwordPage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'flex';
+      document.getElementById('cardPage').style.display = 'none';
+    }
+
+    function goToCard() {
+      document.getElementById('passwordPage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'none';
+      document.getElementById('cardPage').style.display = 'flex';
+    }
+
+    function goToMain() {
+      document.getElementById('passwordPage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'flex';
+      document.getElementById('cardPage').style.display = 'none';
+    }
+
+    function restart() {
+      document.getElementById('passwordPage').style.display = 'flex';
+      document.getElementById('mainPage').style.display = 'none';
+      document.getElementById('cardPage').style.display = 'none';
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    // Falling hearts animation
+    function createLove() {
+      const love = document.createElement("div");
+      love.classList.add("love");
+      love.innerHTML = "💗";
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = Math.random() * 5 + 2.5 + "s";
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 5500);
+    }
+
+    setInterval(createLove, 400);
+
+    // Set focus pada password input
+    window.onload = function() {
+      document.getElementById('passwordInput').focus();
+    }
+  </script>
+
+</body>
+</html>
